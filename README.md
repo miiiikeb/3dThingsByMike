@@ -152,13 +152,15 @@ directory, not the current directory. Pass an absolute output path in scripts.
 
 | Folder | Contents | Rule |
 |---|---|---|
-| [`mine/`](./0000_StdLibraries/mine/) | `mbLib.scad`, `Arc_Module_2.scad`, `patterns.scad` | Edit freely. |
+| [`mine/`](./0000_StdLibraries/mine/) | `mbLib.scad`, `patterns.scad`, `gridfinity_screw_baseplate.scad` | Edit freely. |
 | [`vendor/`](./0000_StdLibraries/vendor/) | BOSL2, gridfinity-rebuilt, gridfinity-jamie | **Never edited.** Provenance in [`vendor/MANIFEST.md`](./0000_StdLibraries/vendor/MANIFEST.md). |
 
 If a vendored library lacks something, add it to `mine/` and include both — do not
 edit anything under `vendor/`. Editing a vendored file turns the next update into a
 merge instead of a drop-in. `mine/patterns.scad` exists for exactly this reason: it
 carries `pattern_linear` and `pattern_circular`, which upstream gridfinity removed.
+
+Each third-party library has one copy, in `vendor/`. Do not add others elsewhere in the repo.
 
 Updating a vendored library is documented in `vendor/MANIFEST.md`.
 

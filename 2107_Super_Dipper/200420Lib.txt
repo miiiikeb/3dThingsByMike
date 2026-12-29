@@ -1,3 +1,6 @@
+// FROZEN: an older copy of 0000_StdLibraries/mine/mbLib.scad, used only by Super Dipper.
+// Do not replace it with mbLib: qCone() and minkShape() behave differently there, which
+// changes the shape of SuperDipper and SuperDipper-Frame.
 
 //two stacked cylinders to form a screw blockout
 module screw(dims, type = "nil",os = [0,0,0], rot = [0,0,0], res = 0.25,showDoc=false){

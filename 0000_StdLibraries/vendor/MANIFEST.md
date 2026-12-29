@@ -2,6 +2,9 @@
 
 Third-party code, vendored verbatim. **Nothing in `vendor/` is ever edited.**
 
+**One copy of each library, and this is it.** Designs include third-party code from here
+and nowhere else. Do not add copies to project folders, `mine/` or `downloads/`.
+
 If a library lacks something, add it to `0000_StdLibraries/mine/` and include both.
 If the change must live inside the library, send it upstream as a pull request.
 Editing a file here means the next update becomes a merge instead of a drop-in,
@@ -16,12 +19,13 @@ and commit as a single `vendor <name> at <revision>` commit.
 | | |
 |---|---|
 | Upstream | https://github.com/BelfrySCAD/BOSL2 |
-| Revision | v2.0.716 (`BOSL_VERSION = [2,0,716]` in `version.scad`) |
-| Vendored | Revision recorded 02 August 2026; original vendoring date unknown |
+| Revision | `c031658d3e873c00229a23cfdc4c03624b020acf`, 01 June 2025. All 149 files verified against it on 29 December 2026. |
+| Version number | 2.0.716. Not enough to identify a revision: upstream left it unchanged from February 2024 to at least June 2025. |
+| Vendored | June 2025 |
 | Exclusions | None — full tree |
 
 Consumed by `2308_12V_Surround`, `2403_SailBattenStay`, `2505_N30_Pro_Cover`,
-`2508_My_Gridfinity`.
+`2612_Sink_Nut_Wrench`.
 
 Previously declared as a git submodule in `.gitmodules` at the path
 `0000_StdLibraries/StdLibraries/BOSL2`, which never existed. The library has
@@ -56,13 +60,11 @@ touching vendored code.
 | | |
 |---|---|
 | Upstream | https://github.com/vector76/gridfinity_openscad (Jamie's Gridfinity OpenSCAD Model) |
-| Revision | **Unknown** — vendored without provenance before this manifest existed |
+| Revision | `5a836c1b7a8da6297ec1441491e7c0116b71aa01`, 30 November 2022. All 7 `.scad` files verified against it on 29 December 2026. |
 | Vendored | Date unknown; folder was `Gridfinity/jamie/` |
-| Exclusions | Unknown; the folder holds 7 `.scad` files and may be a partial copy |
+| Exclusions | Partial copy: 7 `.scad` files and `LICENSE` (MIT). Upstream also has other designs, images, renders, scripts and `README.md`. |
 
-Consumed by `2508_My_Gridfinity/myBin-jamie.scad` only.
+Consumed by `2508_My_Gridfinity/myBin-jamie.scad` and `mine/gridfinity_screw_baseplate.scad`.
 
-Identified by module naming (`grid_block`, `gridfinity_pitch`) rather than by any
-marker in the files themselves. Before relying on this further, re-vendor a known
-revision from upstream and record it here. If `myBin-jamie.scad` is no longer
-wanted, drop both the design and this library.
+`gridfinity_baseplate.scad` used to carry a local edit for a screw-only baseplate. That now
+lives in `mine/gridfinity_screw_baseplate.scad`, and the vendored file is back to upstream.
