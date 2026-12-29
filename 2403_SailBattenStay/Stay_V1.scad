@@ -1,4 +1,5 @@
-// Version 1.00: Failed very quickly. Not strong enough.
+// Sail batten stay V1 (24 March 2024, exported as Stay.stl).
+// Failed very quickly. Not strong enough. Kept for reference: do not print.
 
 
 include <0000_StdLibraries/vendor/BOSL2/std.scad>
