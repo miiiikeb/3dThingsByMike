@@ -124,6 +124,7 @@ directory, not the current directory. Pass an absolute output path in scripts.
 
 | Project | Description |
 |---|---|
+| [2612_Table_Brace](./2612_Table_Brace/) | Rod sockets to brace a wall-mounted work table. |
 | [2612_Sink_Nut_Wrench](./2612_Sink_Nut_Wrench/) | Socket wrench for a bathroom sink waste nut. |
 | [2510_GH_Surround](./2510_GH_Surround/) | Motor controller surround for GoodHope. |
 | [2510_Callisson_Mold](./2510_Callisson_Mold/) | Mould for callisson sweets. |
