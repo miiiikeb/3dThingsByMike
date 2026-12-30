@@ -5,7 +5,7 @@ For picking this work up in a new session. Written 31 December 2026. Read [readm
 ## Where it stands
 
 - The design is final unless the test fit or load test shows a problem. Nothing has been bought, printed, or tested, as far as this file knows.
-- It is on the `table-brace` branch, which has not been pushed. **Keep it there until the braces are made**, then merge to `main`.
+- It is on the `table-brace` branch, which is pushed to `origin`. **Keep it there until the braces are made**, then merge to `main`.
 - `2403_SailBattenStay/Stay_V1.scad` has an uncommitted edit that is not part of this work. Leave it out of commits here.
 
 ## Next steps
