@@ -4,17 +4,17 @@
 
 part = "arrangement";   // [arrangement, table_socket, wall_socket, table_section, wall_section, shim, gauge]
 
-/* [Table and wall - ESTIMATED from the photo, within about 10%] */
+/* [Table and wall - depth and skirting-to-underside height measured, the rest estimated from the photo] */
 tableW = 1200;          // along the wall (not visible in the photo)
-tableD = 490;           // out from the wall
+tableD = 620;           // out from the wall (measured)
 tableT = 55;            // top thickness, two plywood sheets
-tableH = 800;           // floor to the top surface
+clearH = 920;           // top of the skirting to the underside of the table (measured)
 bevel = 37;             // corner bevel along each edge (scaled from the ruler photo)
 skirtH = 70;            // skirting board height
 
 /* [Brace] */
-rodD = 30;              // rod diameter
-braceAngle = 30;        // rod angle from vertical
+rodD = 31.8;            // rod diameter (galvanised steel tube, 1.2 mm wall)
+braceAngle = 32.74;     // rod angle from vertical. Set so a stock 1 m tube fits uncut at the 50 mm setback
 setback = 50;           // rod centreline to the side edges, and the least allowed to the front edge
 skirtGap = 15;          // least gap from the skirting to the wall socket
 
@@ -28,21 +28,22 @@ edgeR = 3;              // rounding on the foot edge
 lipR = 2.5;             // rounding on the sleeve mouth
 
 /* [Table socket foot] */
-lobeR = 48;             // foot centre to lobe tips
-valleyR = 30;           // foot centre to the valleys between lobes
-screwR = 38;            // foot centre to screws
+lobeR = 50;             // foot centre to lobe tips
+valleyR = 31;           // foot centre to the valleys between lobes
+screwR = 40;            // foot centre to screws
 
 /* [Wall socket foot] */
 wallBase = 12;          // flat base below the rod centreline point. This is the face on the print bed
-wallScrewX = 36;        // screws either side of centre
+wallScrewX = 38;        // screws either side of centre
 wallScrewLow = 3;       // lower screws, above the rod centreline point
-wallScrewHigh = 48;     // upper screws
+wallScrewHigh = 52;     // upper screws
+wallPad = 13;           // foot material around the wall screws, from their centre
 
-/* [Screws - pan or wafer head] */
-tableScrewD = 4.8;      // clearance hole, 8g wood screw into the table
-tableSeatD = 12;        // flat seat for the head
-wallScrewD = 5.5;       // clearance hole, 10g screw into a plug in the brick
-wallSeatD = 13;         // flat seat for the head
+/* [Screws - see BoM.md] */
+tableScrewD = 5.5;      // clearance hole, 10g wafer head timber screw into the table
+tableSeatD = 13;        // flat seat for the head
+wallScrewD = 8;         // clearance hole, 6 mm AnkaScrew into the brick (Ramset data sheet)
+wallSeatD = 17;         // seat for the flanged hex head, with room for a socket spanner
 seatT = 5;              // material under the head
 rodScrewD = 4.5;        // screw through the front of the sleeve into the rod
 
@@ -71,10 +72,10 @@ function angDiff(a, b) = abs((a - b + 540) % 360 - 180);
 function wallScrews() = [for (x = [-1, 1], y = [wallScrewLow, wallScrewHigh]) [x * wallScrewX, y - footY(wallLean)]];
 function bump(a, c, w) = exp(-pow(angDiff(a, c) / w, 2));
 // lobes as [x, y, radius about the foot centre]: the four screws, the base corners, and the web behind the sleeve
-wallLobes = concat([for (s = wallScrews()) [s.x, s.y, norm(s) + 10]],
-    [for (x = [-1, 1]) [x * 40, -wallBase - footY(wallLean), 48]], [[0, 1, 46]]);
-function wallFootR(a) = 34 + pow(lobeSum(a), 1 / 5);     // soft maximum, so the lobes run into each other smoothly
-function lobeSum(a) = let(v = [for (l = wallLobes) pow((l[2] - 34) * bump(a, atan2(l.y, l.x), 26), 5)]) v * [for (x = v) 1];
+wallLobes = concat([for (s = wallScrews()) [s.x, s.y, norm(s) + wallPad]],
+    [for (x = [-1, 1]) [x * (wallScrewX + 5), -wallBase - footY(wallLean), 53]], [[0, 1, 48]]);
+function wallFootR(a) = 35 + pow(lobeSum(a), 1 / 5);     // soft maximum, so the lobes run into each other smoothly
+function lobeSum(a) = let(v = [for (l = wallLobes) pow((l[2] - 35) * bump(a, atan2(l.y, l.x), 26), 5)]) v * [for (x = v) 1];
 
 // ---- Socket skin: rings that tilt from flat on the mounting face to square with the rod ----
 
@@ -157,7 +158,8 @@ module shim(t, label = true) {
 
 // ---- Arrangement ----
 
-floorZ = tableT - tableH;
+floorZ = -clearH - skirtH;
+tableH = tableT - floorZ;               // floor to the top surface
 lowest = floorZ + skirtH + skirtGap + wallBase;         // lowest wall point that clears the skirting
 frontSetback = max(setback, tableD + (lowest + shimFit) * tan(braceAngle));     // moves back if the rod would land too low
 reach = tableD - frontSetback;          // horizontal run of the centreline
@@ -190,7 +192,7 @@ module arrangement() {
         color("OrangeRed") translate([0, reach, -shimFit]) rotate([180, 0, 0]) tableSocket();
         color("Khaki") translate([0, reach, 0]) rotate([180, 0, 0]) shim(shimFit, false);
         color("OrangeRed") translate([0, 0, -drop]) wallSocket();
-        color("Peru") translate([0, 0, -drop]) alongRod(braceAngle)
+        color("Silver") translate([0, 0, -drop]) alongRod(braceAngle)
             translate([0, 0, endDist(wallLean)]) cylinder(d = rodD, h = rodCut);
     }
 }

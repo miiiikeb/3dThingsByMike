@@ -2,7 +2,7 @@
 
 Sockets for two 30 mm rods that brace the front corners of a wall-mounted work table back to the wall. Designed in [OpenSCAD](https://openscad.org/).
 
-**Status:** complete design, kept for reference. Not printed or tested. The main design in the folder above uses shims instead. The two sockets are the same in both.
+**Status:** complete design, kept for reference. Not printed or tested. The main design in the folder above uses shims instead. This copy has 30 degree sockets and table sizes estimated from a photo. The main design now uses 32.74 degrees and measured sizes. It also uses 31.8 mm steel tube, so these 30 mm adjuster parts do not fit it without resizing.
 
 ## Brief
 
