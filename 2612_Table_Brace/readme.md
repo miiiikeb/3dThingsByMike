@@ -4,7 +4,7 @@ Sockets for two 31.8 mm steel tubes that brace the front corners of a wall-mount
 
 **Status:** sockets and shims designed, not yet printed or tested.
 
-What to buy is in [BoM.md](./BoM.md).
+What to buy is in [BoM.md](./BoM.md). Progress, open items, and how to rebuild are in [HANDOVER.md](./HANDOVER.md).
 
 ## Brief
 
