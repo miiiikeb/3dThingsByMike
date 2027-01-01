@@ -1,4 +1,4 @@
-// Sail batten stay V1 (24 March 2024, exported as Stay.stl).
+// Sail batten stay V1 (in use by 09 March 2024; Stay.stl exported 24 March 2024).
 // Failed very quickly. Not strong enough. Kept for reference: do not print.
 
 
