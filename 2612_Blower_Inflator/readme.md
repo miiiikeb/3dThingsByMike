@@ -2,16 +2,15 @@
 
 Adapter for blowing up a pool toy with a Bosch GBL 18V-120 blower. It plugs inside the end of the blower's extender tube and feeds the toy's pinch valve. Designed in [OpenSCAD](https://openscad.org/).
 
-**Status at 31 December 2026:** modelled and sliced, not printed or tested.
+**Status at 01 January 2027:** the first version was printed and used, but the plug could be snugger. This version has a plug 1 mm bigger in diameter and no relief holes. It is sliced, not yet printed.
 
 ![Adapter](adapter.png)
 
 ## Features
 
-- **Tapered plug**: 21.6 to 23.6 mm, stretches the rubbery extender tube (21.8 mm bore) to grip and seal
+- **Tapered plug**: 22.6 to 24.6 mm, stretches the rubbery extender tube (21.8 mm bore) to grip and seal
 - **Tapered probe**: 8 to 10 mm, stretches the soft valve (8.2 mm bore) to seal
 - **Long probe with a slotted tip**: reaches about 3 mm past the valve flap to hold it open, so the valve should not need pinching
-- **Relief holes**: six 3.5 mm holes keep some air moving through the blower and limit pressure. Tape over some or all of them if filling is too slow
 
 ## Print settings
 

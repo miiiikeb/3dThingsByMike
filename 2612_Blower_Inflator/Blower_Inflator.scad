@@ -1,5 +1,5 @@
 // Blower inflator: plugs inside the extender tube of a Bosch GBL 18V-120 blower and feeds the
-// pinch valve of a pool toy. Not yet printed or tested.
+// pinch valve of a pool toy. First print fitted but the plug was a little loose, so it is now 1 mm bigger.
 //
 // The probe is long enough to push the valve flap open, so the valve should not need pinching.
 // Print as exported: plug on the bed, probe up, no supports.
@@ -10,16 +10,14 @@ part = "adapter";       // [adapter, section]
 /* [Extender tube] */
 tubeBore = 21.8;        // measured at the open end
 plugL = 20;
-plugEndD = 21.6;        // plug tapers from this...
-plugRootD = 23.6;       // ...to this. Raise both if loose
-plugStretch = 0.8;      // the tube is rubbery: expected stretch on diameter when pushed home
+plugEndD = 22.6;        // plug tapers from this...
+plugRootD = 24.6;       // ...to this. Raise both if loose
+plugStretch = 1.8;      // the tube is rubbery: expected stretch on diameter when pushed home
 wall = 1.8;             // four 0.45 mm lines
 
 /* [Collar] */
-collarD = 27;           // finger grip, and stops the plug going right in
-collarL = 6;            // parallel part, carries the relief holes
-reliefN = 6;            // 0 for none
-reliefD = 3.5;
+collarD = 28;           // finger grip, and stops the plug going right in
+collarL = 6;            // parallel part
 
 /* [Valve] */
 valveBore = 8.2;        // measured
@@ -70,9 +68,6 @@ module body() rotate_extrude() polygon([
 
 module adapter() difference() {
     body();
-    if (reliefN > 0) for (i = [0:reliefN-1])
-        rotate(i*360/reliefN) translate([0, 0, (z2 + z3)/2]) rotate([0, 90, 0])
-            cylinder(d = reliefD, h = cr + 1, $fn = 32);
     translate([-probeD, -slotW/2, z7 - slotL]) cube([2*probeD, slotW, slotL + 1]);
 }
 
