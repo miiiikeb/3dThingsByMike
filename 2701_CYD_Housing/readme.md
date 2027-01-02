@@ -2,7 +2,7 @@
 
 Housing for an ESP32-2432S028 "Cheap Yellow Display" board, the version with both USB-C and micro-USB. Front shell and back cover, with an optional desk stand. Board only, no battery. Designed in [OpenSCAD](https://openscad.org/).
 
-**Status at 02 January 2027:** fit-test frame printed and fits. Full housing sliced and on the SD card. Not yet assembled or tested.
+**Status at 02 January 2027:** printed in PETG on an MK3S and dry fitted. The two halves sit flush with a small, even seam. The screws and the touchscreen in the finished case have not been recorded as tested.
 
 ![Assembled](assembled.png)
 
@@ -30,6 +30,8 @@ Pan head self-tapping, driven from the back into blind posts in the front shell.
 The head measures 5.4 x 2 mm. The recess is 6.6 mm wide and 3 mm deep, so it sits 1 mm below the surface.
 
 ## Assembly
+
+Remove any PETG strings from both parts first. A strand caught between the bezel and the glass could cause false touches.
 
 1. Put the board in the front shell, screen down, resting on the four posts.
 2. Fit the back cover. The lip goes inside the front shell.
