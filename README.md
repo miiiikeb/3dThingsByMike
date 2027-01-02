@@ -120,6 +120,11 @@ WSL via `/mnt/c/...` — not the other way round. A single clone on `C:` serves 
 Also, a snapshot resolves a relative `-o` output path against the **input file's**
 directory, not the current directory. Pass an absolute output path in scripts.
 
+## Printing records
+
+Machine settings, material settings, test prints, and their history are in
+[`0000_Printing`](./0000_Printing/).
+
 ## Project index
 
 | Project | Description |
