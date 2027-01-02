@@ -124,6 +124,8 @@ directory, not the current directory. Pass an absolute output path in scripts.
 
 | Project | Description |
 |---|---|
+| [2701_CYD_Housing](./2701_CYD_Housing/) | Housing for an ESP32 "Cheap Yellow Display" touch panel. |
+| [2701_Rack_Hook](./2701_Rack_Hook/) | Extra hook for an over-the-door wire hook rack. |
 | [2612_Blower_Inflator](./2612_Blower_Inflator/) | Adapter to inflate a pool toy with a Bosch GBL 18V-120 blower. |
 | [2612_Sink_Nut_Wrench](./2612_Sink_Nut_Wrench/) | Socket wrench for a bathroom sink waste nut. |
 | [2510_GH_Surround](./2510_GH_Surround/) | Motor controller surround for GoodHope. |
